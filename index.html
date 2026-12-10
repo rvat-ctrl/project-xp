@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Project-XP</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="section-header">
+      <h1>Project-XP</h1>
+      <div id="auth-buttons">
+        <div class="section-header-controls">
+          <button id="open-login-modal-btn">Log In</button>
+          <button id="open-signup-modal-btn">Sign Up</button>
+          <button id="theme-toggle-btn" aria-label="Toggle theme">🌙</button>
+          <button id="logout-btn">Log Out</button>
+        </div>
+        <p id="login-status"></p>
+      </div>
+    </header>
+    <!--LOGIN-MODAL-->
+    <div id="login-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Log In</h2>
+
+        <input id="email" type="email" placeholder="Email" /><br /><br />
+        <input
+          id="password"
+          type="password"
+          placeholder="Password"
+        /><br /><br />
+
+        <div class="modal-buttons">
+          <button id="login-btn">Log In</button>
+          <button id="cancel-login-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <!--SIGN-UP-MODAL-->
+    <div id="signup-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Sign Up</h2>
+
+        <input id="signup-email" type="email" placeholder="Email" /><br /><br />
+        <input
+          id="signup-email-confirm"
+          type="email"
+          placeholder="Confirm Email"
+        /><br /><br />
+        <input
+          id="signup-password"
+          type="password"
+          placeholder="Password"
+        /><br /><br />
+
+        <div class="modal-buttons">
+          <button id="signup-btn">Sign Up</button>
+          <button id="cancel-signup-btn">Cancel</button>
+        </div>
+        <p id="signup-status"></p>
+      </div>
+    </div>
+    <hr />
+
+    <h2>Tasks</h2>
+    <div class="task-micro">
+      <h3>Micro Tasks</h3>
+      <button class="micro-task-btn" onclick="addXP(5, 'Brush Teeth')">
+        Brush Teeth +5 XP
+      </button>
+      <button class="micro-task-btn" onclick="addXP(5, 'Wash Face')">
+        Wash Face +5 XP
+      </button>
+      <button class="micro-task-btn" onclick="addXP(5, 'Make Bed')">
+        Make Bed +5 XP
+      </button>
+      <button class="micro-task-btn" onclick="addXP(10, 'Log Transactions')">
+        Log Transactions +10 XP
+      </button>
+      <button class="micro-task-btn" onclick="addXP(10, 'Drink Water')">
+        Drink Water +10 XP
+      </button>
+      <button class="micro-task-btn" onclick="addXP(15, 'Shower')">
+        Shower +15 XP
+      </button>
+      <button class="micro-task-btn" onclick="addXP(15, 'Wash Dishes')">
+        Wash Dishes +15 XP
+      </button>
+    </div>
+    <div class="task-small">
+      <h3>Small Tasks</h3>
+      <button class="small-task-btn" onclick="addXP(45, 'Log Schedule')">
+        Log Schedule +45 XP
+      </button>
+    </div>
+    <hr />
+
+    <h2>Task History</h2>
+    <div class="task-info">
+      <p id="total-xp">Total XP: 0</p>
+      <div class="task-list"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // --- Supabase setup ---
+      const SUPABASE_URL = "https://ahflzvgsdwmnsopwtiab.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "sb_publishable_wxxyhvuTVTs_HzcJOGAgOw_AA_9WZsz";
+      const supabaseClient = supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY,
+      );
+
+      // --Log-In-Info
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const status = document.getElementById("login-status");
+      //Log-In Modal
+      const loginModal = document.getElementById("login-modal");
+
+      function openLoginModal() {
+        loginModal.classList.remove("hidden");
+      }
+
+      function closeLoginModal() {
+        loginModal.classList.add("hidden");
+      }
+
+      document
+        .getElementById("open-login-modal-btn")
+        .addEventListener("click", openLoginModal);
+
+      document
+        .getElementById("cancel-login-btn")
+        .addEventListener("click", closeLoginModal);
+      //Sign-Up Modal
+      const signupModal = document.getElementById("signup-modal");
+
+      function openSignupModal() {
+        signupModal.classList.remove("hidden");
+      }
+
+      function closeSignupModal() {
+        signupModal.classList.add("hidden");
+
+        document.getElementById("signup-email").value = "";
+        document.getElementById("signup-email-confirm").value = "";
+        document.getElementById("signup-password").value = "";
+        document.getElementById("signup-status").textContent = "";
+      }
+
+      document
+        .getElementById("open-signup-modal-btn")
+        .addEventListener("click", openSignupModal);
+      document
+        .getElementById("cancel-signup-btn")
+        .addEventListener("click", closeSignupModal);
+      //Authorize-Buttons
+      document
+        .getElementById("signup-btn")
+        .addEventListener("click", async () => {
+          const signupEmail = document.getElementById("signup-email").value;
+          const signupEmailConfirm = document.getElementById(
+            "signup-email-confirm",
+          ).value;
+          const signupPassword =
+            document.getElementById("signup-password").value;
+          const signupStatus = document.getElementById("signup-status");
+
+          if (signupEmail !== signupEmailConfirm) {
+            signupStatus.textContent = "Emails do not match.";
+            return;
+          }
+
+          const { error } = await supabaseClient.auth.signUp({
+            email: signupEmail,
+            password: signupPassword,
+          });
+
+          if (error) {
+            signupStatus.textContent = error.message;
+            return;
+          }
+
+          status.textContent =
+            "Account created! Check your email if confirmation is required, then log in.";
+          closeSignupModal();
+        });
+
+      document
+        .getElementById("login-btn")
+        .addEventListener("click", async () => {
+          const { error } = await supabaseClient.auth.signInWithPassword({
+            email: emailInput.value,
+            password: passwordInput.value,
+          });
+          status.textContent = error ? error.message : "Logged in!";
+
+          if (!error) {
+            closeLoginModal();
+          }
+
+          checkSession();
+        });
+
+      document
+        .getElementById("logout-btn")
+        .addEventListener("click", async () => {
+          const confirmed = window.confirm("Confirm Log Out?");
+          if (!confirmed) return;
+
+          const { error } = await supabaseClient.auth.signOut();
+
+          if (error) {
+            status.textContent = error.message;
+            return;
+          }
+
+          document.getElementById("task-list").innerHTML = "";
+          document.getElementById("balance").textContent = "";
+
+          checkSession();
+        });
+
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (session) {
+          status.textContent = "Logged in as " + session.user.email;
+        } else {
+          status.textContent = "Logged out";
+        }
+      });
+      // --- Check for existing session on load ---
+      async function checkSession() {
+        const {
+          data: { session },
+        } = await supabaseClient.auth.getSession();
+        if (session) {
+          status.textContent = "Logged in as " + session.user.email;
+        }
+      }
+      //TOGGLE BUTTON FOR THEME
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+
+      function applyTheme(theme) {
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        themeToggleBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+      }
+
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.contains("dark");
+        const newTheme = isDark ? "light" : "dark";
+        localStorage.setItem("theme", newTheme);
+        applyTheme(newTheme);
+      });
+
+      let totalXp = 0;
+
+      async function addXP(amount, name) {
+        const { error } = await supabaseClient
+          .from("task_transactions")
+          .insert({ xp_amount: amount, task_name: name });
+
+        if (error) {
+          console.error(error);
+          return;
+        }
+
+        loadXp();
+      }
+
+      async function loadXp() {
+        const { data, error } = await supabaseClient
+          .from("task_transactions")
+          .select("*")
+          .order("date_added", { ascending: false });
+
+        if (error) {
+          console.error(error);
+          return;
+        }
+
+        renderXp(data);
+      }
+
+      function renderXp(transactions) {
+        const total = transactions.reduce((sum, t) => sum + t.xp_amount, 0);
+        document.getElementById("total-xp").textContent = "Total XP: " + total;
+
+        const listEl = document.querySelector(".task-list");
+        listEl.innerHTML = "";
+
+        transactions.forEach((t) => {
+          const entry = document.createElement("p");
+          const timestamp = new Date(t.date_added).toLocaleTimeString();
+
+          entry.textContent =
+            "✔" + t.task_name + " +" + t.xp_amount + " XP at " + timestamp;
+          listEl.appendChild(entry);
+        });
+      }
+
+      // Load existing data on page load
+      loadXp();
+
+      checkSession();
+    </script>
+  </body>
+</html>

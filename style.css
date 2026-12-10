@@ -1,0 +1,121 @@
+:root {
+  --bg-dark: hsl(0, 0%, 85%);
+  --bg: hsl(0, 0%, 90%);
+  --bg-light: hsl(0, 0%, 95%);
+  --text: hsl(0, 0%, 5%);
+  --text-muted: hsl(0, 0%, 30%);
+
+  --outline-dark: hsl(0, 0%, 75%);
+  --outline-light: hsl(0, 0%, 85%);
+
+  --space-xs: 0.25rem; /* 4px  - tight gaps, e.g. between a label and its input */
+  --space-sm: 0.5rem; /* 8px  - small internal padding */
+  --space-md: 1rem; /* 16px - your "default" gap, most things */
+  --space-lg: 1.5rem; /* 24px - section padding, like your modals */
+  --space-xl: 2.5rem; /* 40px - separating major sections */
+}
+.dark {
+  --bg-dark: hsl(0, 0%, 5%);
+  --bg: hsl(0, 0%, 10%);
+  --bg-light: hsl(0, 0%, 15%);
+  --text: hsl(0, 0%, 95%);
+  --text-muted: hsl(0, 0%, 70%);
+
+  --outline-dark: hsl(0, 0%, 15%);
+  --outline-light: hsl(0, 0%, 25%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* 1rem = 16px on most browsers — our baseline */
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: var(--bg-dark);
+  color: var(--text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* 1rem = 16px on most browsers — our baseline */
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: var(--bg-dark);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1 {
+  margin-block: var(--space-sm);
+}
+
+h2 {
+  margin-block: var(--space-xs);
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: hsla(0, 0%, 0%, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--bg-dark);
+  border: 1px, solid, var(--outline-dark);
+  padding: var(--space-lg);
+  border-radius: 12px;
+  width: 85%;
+  max-width: 320px;
+}
+
+#login-status {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
