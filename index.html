@@ -65,41 +65,72 @@
     </div>
     <hr />
 
-    <h2>Tasks</h2>
-    <div class="task-micro">
-      <h3>Micro Tasks</h3>
-      <button class="micro-task-btn" onclick="addXP(5, 'Brush Teeth')">
-        Brush Teeth +5 XP
-      </button>
-      <button class="micro-task-btn" onclick="addXP(5, 'Wash Face')">
-        Wash Face +5 XP
-      </button>
-      <button class="micro-task-btn" onclick="addXP(5, 'Make Bed')">
-        Make Bed +5 XP
-      </button>
-      <button class="micro-task-btn" onclick="addXP(10, 'Log Transactions')">
-        Log Transactions +10 XP
-      </button>
-      <button class="micro-task-btn" onclick="addXP(10, 'Drink Water')">
-        Drink Water +10 XP
-      </button>
-      <button class="micro-task-btn" onclick="addXP(15, 'Shower')">
-        Shower +15 XP
-      </button>
-      <button class="micro-task-btn" onclick="addXP(15, 'Wash Dishes')">
-        Wash Dishes +15 XP
-      </button>
+    <div id="task-container">
+      <h2>Tasks</h2>
+      <div class="task-micro">
+        <h3>Micro Tasks</h3>
+        <button class="micro-task-btn" onclick="addXP(5, 'Brush Teeth')">
+          Brush Teeth +5 XP
+        </button>
+        <button class="micro-task-btn" onclick="addXP(5, 'Wash Face')">
+          Wash Face +5 XP
+        </button>
+        <button class="micro-task-btn" onclick="addXP(5, 'Make Bed')">
+          Make Bed +5 XP
+        </button>
+        <button class="micro-task-btn" onclick="addXP(10, 'Log Transactions')">
+          Log Transactions +10 XP
+        </button>
+        <button class="micro-task-btn" onclick="addXP(10, 'Drink Water')">
+          Drink Water +10 XP
+        </button>
+        <button class="micro-task-btn" onclick="addXP(5, 'Wear Deordorant')">
+          Wear Deordorant +10XP
+        </button>
+        <button class="micro-task-btn" onclick="addXP(15, 'Shower')">
+          Shower +15 XP
+        </button>
+        <button class="micro-task-btn" onclick="addXP(15, 'Wash Dishes')">
+          Wash Dishes +15 XP
+        </button>
+      </div>
+
+      <div class="task-small">
+        <h3>Small Tasks</h3>
+        <button class="small-task-btn" onclick="addXP(20, 'Take Out Trash')">
+          Take Out Garbage/Recycling +20Xp
+        </button>
+        <button class="small-task-btn" onclick="addXP(25, 'Wash&Dry Laundry')">
+          Wash&Dry Laundry +25Xp
+        </button>
+        <button class="small-task-btn" onclick="addXP(30, 'Small Meal')">
+          Make a small meal +30XP
+        </button>
+        <button class="small-task-btn" onclick="addXP(35, 'Fold&Hang Laundry')">
+          Fold&Hang Laundry +35XP
+        </button>
+        <button class="small-task-btn" onclick="addXP(45, 'Log Schedule')">
+          Log Schedule +45 XP
+        </button>
+      </div>
+
+      <div class="task-medium">
+        <h3>Medium Tasks</h3>
+        <button class="medium-task-btn" onclick="addXP(50, 'Regular Meal')">
+          Make a regular meal +50Xp
+        </button>
+        <!--button class="medium-task-btn" onclick="addXP(, '')"></button-->
+      </div>
+      <hr />
     </div>
-    <div class="task-small">
-      <h3>Small Tasks</h3>
-      <button class="small-task-btn" onclick="addXP(45, 'Log Schedule')">
-        Log Schedule +45 XP
-      </button>
-    </div>
-    <hr />
 
     <h2>Task History</h2>
-    <div class="task-info">
+    <div class="task-history">
+      <p id="total-levels">Lvl. 0</p>
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+        <span id="level-status">----/1000 XP</span>
+      </div>
       <p id="total-xp">Total XP: 0</p>
       <div class="task-list"></div>
     </div>
@@ -110,10 +141,20 @@
       const SUPABASE_URL = "https://ahflzvgsdwmnsopwtiab.supabase.co";
       const SUPABASE_ANON_KEY =
         "sb_publishable_wxxyhvuTVTs_HzcJOGAgOw_AA_9WZsz";
-      const supabaseClient = supabase.createClient(
+      const supabaseClient = window.supabase.createClient(
         SUPABASE_URL,
         SUPABASE_ANON_KEY,
       );
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js");
+      }
+      //Gets rid of Fetch - "VFetch event handler is recognized as no-op. No-op fetch handler may bring overhead during navigation. Consider removing the handler if possible.""
+      self.addEventListener("install", () => {
+        self.skipWaiting();
+      });
+      self.addEventListener("activate", () => {
+        self.clients.claim();
+      });
 
       // --Log-In-Info
       const emailInput = document.getElementById("email");
@@ -240,6 +281,8 @@
         } = await supabaseClient.auth.getSession();
         if (session) {
           status.textContent = "Logged in as " + session.user.email;
+          loadXp();
+          renderLevel();
         }
       }
       //TOGGLE BUTTON FOR THEME
@@ -287,10 +330,34 @@
         }
 
         renderXp(data);
+        renderLevel();
+      }
+
+      async function renderLevel() {
+        const { data, error } = await supabaseClient
+          .from("task_transactions")
+          .select("xp_amount");
+
+        if (error) {
+          console.error("Error fetching transactions:", error);
+          return 0;
+        }
+
+        const totalXp = data.reduce((sum, t) => sum + t.xp_amount, 0);
+        const currentLevel = Math.floor(totalXp / 1000) + 1;
+        const levelXp = totalXp % 1000;
+
+        document.getElementById("total-levels").textContent =
+          "Lvl. " + currentLevel;
+        document.getElementById("level-status").textContent =
+          levelXp + "/1000 XP";
+        const percent = (levelXp / 1000) * 100;
+        document.getElementById("progress-bar").style.width = percent + "%";
       }
 
       function renderXp(transactions) {
         const total = transactions.reduce((sum, t) => sum + t.xp_amount, 0);
+
         document.getElementById("total-xp").textContent = "Total XP: " + total;
 
         const listEl = document.querySelector(".task-list");
@@ -298,10 +365,20 @@
 
         transactions.forEach((t) => {
           const entry = document.createElement("p");
-          const timestamp = new Date(t.date_added).toLocaleTimeString();
+          const timestamp = new Date(t.date_added).toLocaleTimeString([], {
+            hour12: false,
+          });
+          const currentDate = new Date(t.date_added).toLocaleDateString();
 
           entry.textContent =
-            "✔" + t.task_name + " +" + t.xp_amount + " XP at " + timestamp;
+            "✔" +
+            t.task_name +
+            " +" +
+            t.xp_amount +
+            " XP at " +
+            timestamp +
+            "~" +
+            currentDate;
           listEl.appendChild(entry);
         });
       }
