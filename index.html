@@ -148,13 +148,6 @@
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("sw.js");
       }
-      //Gets rid of Fetch - "VFetch event handler is recognized as no-op. No-op fetch handler may bring overhead during navigation. Consider removing the handler if possible.""
-      self.addEventListener("install", () => {
-        self.skipWaiting();
-      });
-      self.addEventListener("activate", () => {
-        self.clients.claim();
-      });
 
       // --Log-In-Info
       const emailInput = document.getElementById("email");
