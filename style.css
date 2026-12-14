@@ -4,6 +4,10 @@
   --bg-light: hsl(0, 0%, 95%);
   --text: hsl(0, 0%, 5%);
   --text-muted: hsl(0, 0%, 30%);
+  --text-inverted: hsl(0, 0%, 95%);
+
+  --button: hsl(0, 0%, 80%);
+  --button-hover: hsl(0, 0%, 70%);
 
   --outline-dark: hsl(0, 0%, 75%);
   --outline-light: hsl(0, 0%, 85%);
@@ -20,6 +24,10 @@
   --bg-light: hsl(0, 0%, 15%);
   --text: hsl(0, 0%, 95%);
   --text-muted: hsl(0, 0%, 70%);
+  --text-inverted: hsl(0, 0%, 5%);
+
+  --button: hsl(0, 0%, 20%);
+  --button-hover: hsl(0, 0%, 30%);
 
   --outline-dark: hsl(0, 0%, 15%);
   --outline-light: hsl(0, 0%, 25%);
@@ -35,7 +43,7 @@ body {
     sans-serif;
   font-size: 1rem;
   line-height: 1.5;
-  background-color: var(--bg-dark);
+  background-color: var(--bg);
   color: var(--text);
 }
 
@@ -48,21 +56,6 @@ body {
 html {
   font-size: 100%; /* 1rem = 16px on most browsers — our baseline */
 }
-
-body {
-  margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
-  background-color: var(--bg-dark);
-  color: var(--text);
-}
-
 button,
 input,
 select,
@@ -72,10 +65,60 @@ textarea {
 
 h1 {
   margin-block: var(--space-sm);
+  line-height: 1.2;
 }
 
 h2 {
+  margin-block: var(--space-sm);
+  line-height: 1;
+}
+
+h3 {
   margin-block: var(--space-xs);
+}
+
+#login-status {
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+#auth-buttons {
+  display: grid;
+  grid-template-rows: 2;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  background-color: var(--bg);
+  margin: var(--space-xs);
+  padding: var(--space-sm);
+}
+
+.section-header-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.section-header-controls button {
+  flex-shrink: 0;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--button);
+  border: 1px solid var(--outline-light);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.section-header-controls button:hover {
+  background-color: var(--button-hover);
 }
 
 .modal {
@@ -108,11 +151,13 @@ h2 {
   display: grid;
   grid-template-columns: 1fr;
   place-items: center;
-  width: 100%;
+  width: auto;
   height: 24px;
-  background-color: #e0e0e0;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--outline-light);
   border-radius: 10px;
   overflow: hidden;
+  margin: 0 var(--space-xs);
 }
 
 .progress-bar {
@@ -120,19 +165,157 @@ h2 {
   justify-self: start;
   height: 100%;
   width: 0%; /* Starts empty */
-  background-color: #4caf50;
+  background-color: #007704;
   transition: width 0.3s ease; /* Smoothly animates width changes */
 }
 
 #level-status {
   grid-area: 1 / 1;
-  color: #222;
+  color: var(--text);
   white-space: nowrap;
   z-index: 1; /* Keeps text above the green bar in all browsers */
+}
+
+#total-levels {
+  text-align: center;
 }
 
 #login-status {
   font-size: 0.75rem;
   color: var(--text-muted);
   margin: 0;
+}
+
+.task-history p {
+  margin: var(--space-xs);
+  padding: var(--space-xs);
+  background-color: var(--bg-light);
+  border: 1px, solid, var(--outline-light);
+  border-radius: var(--space-xs);
+  cursor: pointer;
+}
+
+.task-history p:hover {
+  background-color: var(--button-hover);
+}
+
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--bg-light);
+  border: 1px solid var(--outline-light);
+  border-radius: 8px;
+  margin-block: var(--space-sm);
+  border-left: 6px solid var(--outline-dark);
+  margin-right: var(--space-xs);
+  margin-left: .125rem;
+}
+
+.task-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.task-header button {
+  flex-shrink: 0;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--button);
+  border: 1px solid var(--outline-light);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.task-header button:hover {
+  background-color: var(--button-hover);
+}
+
+.task-header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* visually nest tier/micro/small/medium headers under their parent section */
+#personal-task .task-header,
+#participation-task .task-header {
+  margin-left: var(--space-sm);
+  border-left: 4px solid var(--outline-light);
+}
+
+.tasks.hidden {
+  display: none;
+}
+
+.task-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin: var(--space-sm) var(--space-xs);
+}
+
+.task-buttons button {
+  width: 100%;
+  min-height: 2rem;
+  background-color: var(--button);
+  border: 1px solid var(--outline-light);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.task-buttons button:hover {
+  background-color: var(--button-hover);
+}
+
+@media (max-width: 480px) {
+  h1 {
+    margin: 0px;
+  }
+  .section-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+  }
+
+  .section-header-controls {
+    justify-content: center;
+  }
+
+  #login-status {
+    text-align: center;
+  }
+
+  h2 {
+    text-align: center;
+  }
+
+  .task-buttons {
+    gap: var(--space-xs);
+    margin: var(--space-xs) var(--space-xs);
+  }
+
+  .task-buttons button {
+    min-height: 2.5rem;
+  }
+
+  #personal-task .task-header,
+  #participation-task .task-header {
+    margin-left: var(--space-xs);
+    border-left: 8px solid var(--outline-light);
+  }
+
+  .task-history p {
+  border: 1px, solid, var(--outline-dark);
+}
+
+.task-header {
+  border-color: var(--outline-dark);
+}
 }

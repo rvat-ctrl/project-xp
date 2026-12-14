@@ -65,72 +65,203 @@
     </div>
     <hr />
 
+    <h2 id="total-levels">Lvl. 0</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+      <span id="level-status">----/1000 XP</span>
+    </div>
+    <hr />
+
     <div id="task-container">
       <h2>Tasks</h2>
-      <div class="task-micro">
-        <h3>Micro Tasks</h3>
-        <button class="micro-task-btn" onclick="addXP(5, 'Brush Teeth')">
-          Brush Teeth +5 XP
-        </button>
-        <button class="micro-task-btn" onclick="addXP(5, 'Wash Face')">
-          Wash Face +5 XP
-        </button>
-        <button class="micro-task-btn" onclick="addXP(5, 'Make Bed')">
-          Make Bed +5 XP
-        </button>
-        <button class="micro-task-btn" onclick="addXP(10, 'Log Transactions')">
-          Log Transactions +10 XP
-        </button>
-        <button class="micro-task-btn" onclick="addXP(10, 'Drink Water')">
-          Drink Water +10 XP
-        </button>
-        <button class="micro-task-btn" onclick="addXP(5, 'Wear Deordorant')">
-          Wear Deordorant +10XP
-        </button>
-        <button class="micro-task-btn" onclick="addXP(15, 'Shower')">
-          Shower +15 XP
-        </button>
-        <button class="micro-task-btn" onclick="addXP(15, 'Wash Dishes')">
-          Wash Dishes +15 XP
+
+      <div class="task-header">
+        <h3>Personal Tasks</h3>
+        <button id="toggle-personal-tasks">Toggle Personal Tasks</button>
+      </div>
+
+      <div id="personal-task" class="tasks hidden">
+        <div class="task-header">
+          <h4>Micro Tasks</h4>
+          <button id="toggle-micro-tasks">Toggle Micro Tasks</button>
+        </div>
+        <div id="personal-t1-task" class="tasks task-buttons hidden">
+          <button class="micro-task-btn" onclick="addXP(5, 'Brush Teeth')">
+            Brush Teeth +5 XP
+          </button>
+          <button class="micro-task-btn" onclick="addXP(5, 'Wash Face')">
+            Wash Face +5 XP
+          </button>
+          <button class="micro-task-btn" onclick="addXP(5, 'Make Bed')">
+            Make Bed +5 XP
+          </button>
+          <button class="micro-task-btn" onclick="addXP(10, 'Eat A Snack')">
+            Eat A Snack +10 XP
+          </button>
+          <button
+            class="micro-task-btn"
+            onclick="addXP(10, 'Log Transactions')"
+          >
+            Log Transactions +10 XP
+          </button>
+          <button class="micro-task-btn" onclick="addXP(10, 'Drink Water')">
+            Drink Water +10 XP
+          </button>
+          <button class="micro-task-btn" onclick="addXP(5, 'Wear Deordorant')">
+            Wear Deordorant +10XP
+          </button>
+          <button class="micro-task-btn" onclick="addXP(15, 'Shower')">
+            Shower +15 XP
+          </button>
+          <button class="micro-task-btn" onclick="addXP(15, 'Wash Dishes')">
+            Wash Dishes +15 XP
+          </button>
+        </div>
+
+        <div class="task-header">
+          <h4>Small Tasks</h4>
+          <button id="toggle-small-tasks">Toggle Small Tasks</button>
+        </div>
+        <div id="personal-small-task" class="tasks task-buttons hidden">
+          <button class="small-task-btn" onclick="addXP(20, 'Take Out Trash')">
+            Take Out Garbage/Recycling +20Xp
+          </button>
+          <button
+            class="small-task-btn"
+            onclick="addXP(25, 'Wash&Dry Laundry')"
+          >
+            Wash&Dry Laundry +25Xp
+          </button>
+          <button class="small-task-btn" onclick="addXP(30, 'Small Meal')">
+            Make a small meal +30XP
+          </button>
+          <button
+            class="small-task-btn"
+            onclick="addXP(35, 'Fold&Hang Laundry')"
+          >
+            Fold&Hang Laundry +35XP
+          </button>
+          <button class="small-task-btn" onclick="addXP(45, 'Log Schedule')">
+            Log Schedule +45 XP
+          </button>
+        </div>
+
+        <div class="task-header">
+          <h4>Medium Tasks</h4>
+          <button id="toggle-medium-tasks">Toggle Medium Tasks</button>
+        </div>
+        <div id="personal-medium-task" class="tasks task-buttons hidden">
+          <button class="medium-task-btn" onclick="addXP(50, 'Regular Meal')">
+            Make a regular meal +50Xp
+          </button>
+          <!--button class="medium-task-btn" onclick="addXP(, '')"></button-->
+        </div>
+      </div>
+
+      <div class="task-header">
+        <h3>Participation Tasks</h3>
+        <button id="toggle-participation-tasks">
+          Toggle Participation Tasks
         </button>
       </div>
 
-      <div class="task-small">
-        <h3>Small Tasks</h3>
-        <button class="small-task-btn" onclick="addXP(20, 'Take Out Trash')">
-          Take Out Garbage/Recycling +20Xp
-        </button>
-        <button class="small-task-btn" onclick="addXP(25, 'Wash&Dry Laundry')">
-          Wash&Dry Laundry +25Xp
-        </button>
-        <button class="small-task-btn" onclick="addXP(30, 'Small Meal')">
-          Make a small meal +30XP
-        </button>
-        <button class="small-task-btn" onclick="addXP(35, 'Fold&Hang Laundry')">
-          Fold&Hang Laundry +35XP
-        </button>
-        <button class="small-task-btn" onclick="addXP(45, 'Log Schedule')">
-          Log Schedule +45 XP
-        </button>
-      </div>
+      <div id="participation-task" class="tasks hidden">
+        <div class="task-header">
+          <h4>Tier 1 Tasks</h4>
+          <button id="toggle-t1-participation-tasks">
+            Toggle Tier 1 Tasks
+          </button>
+        </div>
+        <div id="participation-t1-task" class="tasks task-buttons hidden">
+          <button
+            class="participation-t1-task-btn"
+            onclick="addXP(20, 'Go For A Walk')"
+          >
+            Go For A Walk +20 XP
+          </button>
+          <button
+            class="participation-t1-task-btn"
+            onclick="addXP(25, 'Run Quick Errand')"
+          >
+            Run Quick Errand +25 XP
+          </button>
+          <button
+            class="participation-t1-task-btn"
+            onclick="addXP(30, 'Outdoor Solo Session')"
+          >
+            Outdoor Solo Session +30 XP
+          </button>
+          <button
+            class="participation-t1-task-btn"
+            onclick="addXP(40, 'Digital Check-In')"
+          >
+            Digital Check-In +40 XP
+          </button>
+        </div>
 
-      <div class="task-medium">
-        <h3>Medium Tasks</h3>
-        <button class="medium-task-btn" onclick="addXP(50, 'Regular Meal')">
-          Make a regular meal +50Xp
-        </button>
-        <!--button class="medium-task-btn" onclick="addXP(, '')"></button-->
+        <div class="task-header">
+          <h4>Tier 2 Tasks</h4>
+          <button id="toggle-t2-participation-tasks">
+            Toggle Tier 2 Tasks
+          </button>
+        </div>
+        <div id="participation-t2-task" class="tasks task-buttons hidden">
+          <button
+            class="participation-t2-task-btn"
+            onclick="addXP(45, 'Third-place Foucs Block')"
+          >
+            Third-place Foucs Block +45 XP
+          </button>
+          <button
+            class="participation-t2-task-btn"
+            onclick="addXP(50, 'Have Outing')"
+          >
+            Have Outing +50 XP
+          </button>
+          <button
+            class="participation-t2-task-btn"
+            onclick="addXP(55, 'Casual Social Visit')"
+          >
+            Casual Social Visit +55 XP
+          </button>
+          <button
+            class="participation-t2-task-btn"
+            onclick="addXP(60, 'Casual Social Visit')"
+          >
+            Browsing/Scouting Trip +60 XP
+          </button>
+        </div>
+
+        <div class="task-header">
+          <h4>Tier 3 Tasks</h4>
+          <button id="toggle-t3-participation-tasks">
+            Toggle Tier 3 Tasks
+          </button>
+        </div>
+        <div id="participation-t3-task" class="tasks task-buttons hidden">
+          <button
+            class="participation-t3-task-btn"
+            onclick="addXP(75, 'Work A Shift')"
+          >
+            Work A Shift +75 XP
+          </button>
+        </div>
+
+        <div class="task-header">
+          <h4>Tier 4 Tasks</h4>
+          <button id="toggle-t4-participation-tasks">
+            Toggle Tier 4 Tasks
+          </button>
+        </div>
+        <div id="participation-t4-task" class="tasks task-buttons hidden">
+          <h3>TIER 4 TASKS</h3>
+        </div>
       </div>
-      <hr />
     </div>
+    <hr />
 
     <h2>Task History</h2>
     <div class="task-history">
-      <p id="total-levels">Lvl. 0</p>
-      <div class="progress-container">
-        <div class="progress-bar" id="progress-bar"></div>
-        <span id="level-status">----/1000 XP</span>
-      </div>
       <p id="total-xp">Total XP: 0</p>
       <div class="task-list"></div>
     </div>
@@ -295,7 +426,7 @@
         localStorage.setItem("theme", newTheme);
         applyTheme(newTheme);
       });
-
+      //XP LOGIC
       let totalXp = 0;
 
       async function addXP(amount, name) {
@@ -375,10 +506,123 @@
           listEl.appendChild(entry);
         });
       }
+      //PERSONAL TASKS
+      const personalTasks = document.getElementById("personal-task");
+      function togglePersonalTask() {
+        if (personalTasks.classList.contains("hidden")) {
+          personalTasks.classList.remove("hidden");
+        } else {
+          personalTasks.classList.add("hidden");
+        }
+      }
+      document
+        .getElementById("toggle-personal-tasks")
+        .addEventListener("click", togglePersonalTask);
 
+      const microTasks = document.getElementById("personal-t1-task");
+      function toggleMicroTask() {
+        if (microTasks.classList.contains("hidden")) {
+          microTasks.classList.remove("hidden");
+        } else {
+          microTasks.classList.add("hidden");
+        }
+      }
+      document
+        .getElementById("toggle-micro-tasks")
+        .addEventListener("click", toggleMicroTask);
+
+      const smallTasks = document.getElementById("personal-small-task");
+      function toggleSmallTask() {
+        if (smallTasks.classList.contains("hidden")) {
+          smallTasks.classList.remove("hidden");
+        } else {
+          smallTasks.classList.add("hidden");
+        }
+      }
+      document
+        .getElementById("toggle-small-tasks")
+        .addEventListener("click", toggleSmallTask);
+
+      const mediumTasks = document.getElementById("personal-medium-task");
+      function toggleMediumTask() {
+        if (mediumTasks.classList.contains("hidden")) {
+          mediumTasks.classList.remove("hidden");
+        } else {
+          mediumTasks.classList.add("hidden");
+        }
+      }
+      document
+        .getElementById("toggle-medium-tasks")
+        .addEventListener("click", toggleMediumTask);
+      //PARTTICIPATION TASKS
+      const participationTasks = document.getElementById("participation-task");
+      function toggleParticipationTask() {
+        if (participationTasks.classList.contains("hidden")) {
+          participationTasks.classList.remove("hidden");
+        } else {
+          participationTasks.classList.add("hidden");
+        }
+      }
+      document
+        .getElementById("toggle-participation-tasks")
+        .addEventListener("click", toggleParticipationTask);
+
+      const participationT1Tasks = document.getElementById(
+        "participation-t1-task",
+      );
+      function toggleParticipationT1Task() {
+        if (participationT1Tasks.classList.contains("hidden")) {
+          participationT1Tasks.classList.remove("hidden");
+        } else {
+          participationT1Tasks.classList.add("hidden");
+        }
+      }
+      document
+        .getElementById("toggle-t1-participation-tasks")
+        .addEventListener("click", toggleParticipationT1Task);
+
+      const participationT2Tasks = document.getElementById(
+        "participation-t2-task",
+      );
+      function toggleParticipationT2Task() {
+        if (participationT2Tasks.classList.contains("hidden")) {
+          participationT2Tasks.classList.remove("hidden");
+        } else {
+          participationT2Tasks.classList.add("hidden");
+        }
+      }
+      document
+        .getElementById("toggle-t2-participation-tasks")
+        .addEventListener("click", toggleParticipationT2Task);
+
+      const participationT3Tasks = document.getElementById(
+        "participation-t3-task",
+      );
+      function toggleParticipationT3Task() {
+        if (participationT3Tasks.classList.contains("hidden")) {
+          participationT3Tasks.classList.remove("hidden");
+        } else {
+          participationT3Tasks.classList.add("hidden");
+        }
+      }
+      document
+        .getElementById("toggle-t3-participation-tasks")
+        .addEventListener("click", toggleParticipationT3Task);
+
+      const participationT4Tasks = document.getElementById(
+        "participation-t4-task",
+      );
+      function toggleParticipationT4Task() {
+        if (participationT4Tasks.classList.contains("hidden")) {
+          participationT4Tasks.classList.remove("hidden");
+        } else {
+          participationT4Tasks.classList.add("hidden");
+        }
+      }
+      document
+        .getElementById("toggle-t4-participation-tasks")
+        .addEventListener("click", toggleParticipationT4Task);
       // Load existing data on page load
-      loadXp();
-
       checkSession();
     </script>
   </body>
